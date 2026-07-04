@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Universo Eres Tú</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: radial-gradient(circle at center, #1a0022 0%, #07000d 80%, #000000 100%);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            color: #fff;
+            perspective: 1000px;
+        }
+
+        /* Pantalla de bienvenida / Activador de música */
+        #welcome-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #07000d;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease;
+        }
+        .start-btn {
+            background: none;
+            border: none;
+            color: #ff4d6d;
+            font-size: 80px;
+            cursor: pointer;
+            animation: pulseHeart 1.5s infinite;
+            text-shadow: 0 0 20px rgba(255, 77, 109, 0.6);
+        }
+        .start-text {
+            margin-top: 20px;
+            font-size: 16px;
+            letter-spacing: 2px;
+            color: #ffccd5;
+            text-shadow: 0 0 8px rgba(255, 117, 143, 0.5);
+        }
+
+        /* Contenido del Universo */
+        .universe-wrapper {
+            opacity: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 2s ease;
+            pointer-events: none;
+        }
+        .universe-wrapper.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        h1 {
+            font-size: 22px;
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px #ff4d6d, 0 0 20px #ff758f;
+            text-align: center;
+            z-index: 100;
+        }
+
+        .universe-container {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transform-style: preserve-3d;
+            animation: floatSystem 6s ease-in-out infinite;
+        }
+
+        .planet {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #ffccd5 0%, #ff4d6d 40%, #590d22 80%, #000 100%);
+            box-shadow: 0 0 40px rgba(255, 77, 109, 0.6), inset -10px -10px 30px rgba(0,0,0,0.8);
+            position: absolute;
+            z-index: 10;
+        }
+
+        .cosmic-light {
+            position: absolute;
+            top: -10%; right: -10%;
+            width: 120px; height: 120px;
+            background: radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,117,143,0.4) 50%, transparent 100%);
+            border-radius: 50%;
+            filter: blur(5px);
+            z-index: 2;
+        }
+
+        .ring {
+            position: absolute;
+            width: 340px; height: 340px;
+            border-radius: 50%;
+            border: 2px dashed rgba(255, 117, 143, 0.3);
+            transform-style: preserve-3d;
+        }
+
+        .ring-1 { transform: rotateX(70deg) rotateY(15deg); animation: rotateRing1 25s linear infinite; }
+        .ring-2 { transform: rotateX(60deg) rotateY(-20deg); animation: rotateRing2 30s linear infinite; }
+        .ring-3 { transform: rotateX(-45deg) rotateY(10deg); animation: rotateRing3 20s linear infinite; }
+
+        @keyframes rotateRing1 { 0% { transform: rotateX(70deg) rotateY(15deg) rotateZ(0deg); } 100% { transform: rotateX(70deg) rotateY(15deg) rotateZ(360deg); } }
+        @keyframes rotateRing2 { 0% { transform: rotateX(65deg) rotateY(-25deg) rotateZ(360deg); } 100% { transform: rotateX(65deg) rotateY(-25deg) rotateZ(0deg); } }
+        @keyframes rotateRing3 { 0% { transform: rotateX(-50deg) rotateY(10deg) rotateZ(0deg); } 100% { transform: rotateX(-50deg) rotateY(10deg) rotateZ(360deg); } }
+
+        .text-node {
+            position: absolute;
+            font-size: 13px;
+            font-weight: bold;
+            color: #fff;
+            text-transform: uppercase;
+            white-space: nowrap;
+            text-shadow: 0 0 8px #ff758f, 0 0 15px #ff4d6d;
+            transform-style: preserve-3d;
+        }
+
+        .star {
+            position: absolute;
+            background-color: #fff;
+            border-radius: 50%;
+            animation: blink 2s infinite alternate;
+        }
+
+        .heart-particle {
+            position: absolute;
+            color: rgba(255, 77, 109, 0.6);
+            font-size: 18px;
+            pointer-events: none;
+            animation: floatHearts 8s linear infinite;
+        }
+
+        @keyframes pulseHeart {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+        @keyframes floatSystem {
+            0%, 100% { transform: translateY(0) rotateY(0deg); }
+            50% { transform: translateY(-12px) rotateY(2deg); }
+        }
+        @keyframes blink { 0% { opacity: 0.2; } 100% { opacity: 1; } }
+        @keyframes floatHearts {
+            0% { transform: translateY(105vh) translateX(0) scale(0.5); opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% { transform: translateY(-10vh) translateX(50px) scale(1.2); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Pantalla Inicial Interactiva -->
+    <div id="welcome-screen">
+        <button class="start-btn" onclick="iniciarUniverso()">❤️</button>
+        <div class="start-text">TOCA EL CORAZÓN</div>
+    </div>
+
+    <!-- AUDIO EN LÍNEA DIRECTO (Kali Uchis - It's Just Us) -->
+    <audio id="bgMusic" loop>
+        <source src="https://ia803405.us.archive.org/34/items/kali-uchis-its-just-us/kali-uchis-its-just-us.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Contenido del Universo -->
+    <div class="universe-wrapper" id="universeContent">
+        <h1>ERES MI UNIVERSO ENTERO 🌌</h1>
+        <div class="cosmic-light"></div>
+
+        <div class="universe-container">
+            <div class="planet"></div>
+            <div class="ring ring-1" id="ring1"></div>
+            <div class="ring ring-2" id="ring2"></div>
+            <div class="ring ring-3" id="ring3"></div>
+        </div>
+    </div>
+
+    <script>
+        function iniciarUniverso() {
+            const music = document.getElementById('bgMusic');
+            const welcome = document.getElementById('welcome-screen');
+            const content = document.getElementById('universeContent');
+
+            music.play().catch(error => console.log("Error al reproducir audio:", error));
+
+            welcome.style.opacity = '0';
+            setTimeout(() => {
+                welcome.style.display = 'none';
+                content.classList.add('active');
+            }, 1000);
+        }
+
+        const listaAnillo1 = ["te amo❤️‍🩹", "mi osita🐼", "mi chillona", "mi dramática", "mi gruñona", "mi nena🥰", "mi reina 💕"];
+        const listaAnillo2 = ["eres mi todo💫", "nunca te vayas🥺", "te quiero 💖", "te adoro🫂", "mi niña preciosa", "mi princesa 👸"];
+        const listaAnillo3 = ["eres mi universo entero🌌", "cada dia te amo mas 💖", "sin ti no soy nadie", "mi pervertida 😈", "siempre quiero estar a tu lado", "casate conmigo 💍", "mi bebe hermosa 😜"];
+
+        function construirAnillo(elementId, frases) {
+            const ring = document.getElementById(elementId);
+            const total = frases.length;
+            const radius = 170;
+
+            frases.forEach((frase, index) => {
+                const angle = (index / total) * 2 * Math.PI;
+                const x = Math.round(radius + radius * Math.cos(angle)) - 50; 
+                const y = Math.round(radius + radius * Math.sin(angle)) - 10;
+
+                const node = document.createElement('div');
+                node.className = 'text-node';
+                node.innerHTML = frase;
+                node.style.left = `${x}px`;
+                node.style.top = `${y}px`;
+                node.style.transform = `rotateZ(${(angle * 180 / Math.PI) + 90}deg)`;
+                ring.appendChild(node);
+            });
+        }
+
+        construirAnillo('ring1', listaAnillo1);
+        construirAnillo('ring2', listaAnillo2);
+        construirAnillo('ring3', listaAnillo3);
+
+        for (let i = 0; i < 120; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.width = star.style.height = `${Math.random() * 2.5}px`;
+            star.style.left = `${Math.random() * 100}vw`;
+            star.style.top = `${Math.random() * 100}vh`;
+            star.style.animationDelay = `${Math.random() * 2}s`;
+            document.body.appendChild(star);
+        }
+
+        const emojisCorazon = ["❤️", "💖", "💝", "❤️‍🩹", "💕"];
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.className = 'heart-particle';
+            heart.innerHTML = emojisCorazon[Math.floor(Math.random() * emojisCorazon.length)];
+            heart.style.left = `${Math.random() * 100}vw`;
+            heart.style.animationDuration = `${5 + Math.random() * 6}s`; 
+            heart.style.fontSize = `${12 + Math.random() * 16}px`;
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 11000);
+        }, 400);
+    </script>
+</body>
+</html>
